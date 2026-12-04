@@ -172,7 +172,8 @@
 						else
 							this.hideItem( name );
 
-						if ( style.checkActive( elementPath, editor ) )
+						//console.log("checkActive", name, style, "checkActive=", style.checkActive( elementPath, editor ), "checkActiveParents=", style.checkActiveParents(elementPath, editor) );
+						if ( style.checkActive( elementPath, editor ) || style.checkActiveParents(elementPath, editor) )
 							this.mark( name );
 					}
 
@@ -203,6 +204,13 @@
 
 				// Force a reload of the data
 				reset: function() {
+
+					if (this._.panel)
+					{
+						//WebJET fix aby sa dali reloadovat styly
+						combo = this;
+					}
+
 					if ( combo ) {
 						delete combo._.panel;
 						delete combo._.list;

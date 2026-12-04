@@ -6,8 +6,13 @@
 CKEDITOR.dialog.add( 'radio', function( editor ) {
 	return {
 		title: editor.lang.forms.checkboxAndRadio.radioTitle,
-		minWidth: 350,
-		minHeight: 140,
+		minWidth: 480,
+		onLoad: function() {
+			this.getElement().addClass( 'cke_forms_dialog' );
+			this.getElement().addClass( 'wj-dialog-no-maximize' );
+		},
+		resizable: CKEDITOR.DIALOG_RESIZE_NONE,
+		minHeight: 0,
 		getModel: function( editor ) {
 			var element = editor.getSelection().getSelectedElement();
 
@@ -40,7 +45,7 @@ CKEDITOR.dialog.add( 'radio', function( editor ) {
 			label: editor.lang.forms.checkboxAndRadio.radioTitle,
 			title: editor.lang.forms.checkboxAndRadio.radioTitle,
 			elements: [ {
-				id: 'name',
+				id: '_cke_saved_name',
 				type: 'text',
 				label: editor.lang.common.name,
 				'default': '',

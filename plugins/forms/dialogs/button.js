@@ -19,8 +19,13 @@ CKEDITOR.dialog.add( 'button', function( editor ) {
 
 	return {
 		title: editor.lang.forms.button.title,
-		minWidth: 350,
-		minHeight: 150,
+		minWidth: 480,
+		onLoad: function() {
+			this.getElement().addClass( 'cke_forms_dialog' );
+			this.getElement().addClass( 'wj-dialog-no-maximize' );
+		},
+		resizable: CKEDITOR.DIALOG_RESIZE_NONE,
+		minHeight: 0,
 		getModel: function( editor ) {
 			var element = editor.getSelection().getSelectedElement();
 
@@ -29,6 +34,12 @@ CKEDITOR.dialog.add( 'button', function( editor ) {
 				if ( type in { button: 1, reset: 1, submit: 1 } ) {
 					return element;
 				}
+			}
+			if (typeof ckEditorInstance.lastWjButton != "undefined" && ckEditorInstance.lastWjButton != null)
+			{
+				element = new CKEDITOR.dom.element(ckEditorInstance.lastWjButton);
+                ckEditorInstance.lastWjButton = null;
+				return element;
 			}
 
 			return null;
