@@ -7,7 +7,8 @@
 CKEDITOR.plugins.add('fontawesome', {
     requires: 'widget',
     icons: 'fontawesome',
-    lang: 'en,cs,de,es,fr,hr,hu,pl,ru,sk',
+    /** List only shipped translations so CKEditor falls back to English for other locales. */
+    lang: 'en,cs,sk',
     init: function(editor) {
         editor.widgets.add('FontAwesome', {
             button: editor.lang.fontawesome.insert,
