@@ -1023,12 +1023,12 @@ CKEDITOR.dialog.add('fontawesomeDialog', function(editor) {
     var catalog = icons.slice();
     var rotations = ['', 'fa-rotate-90', 'fa-rotate-180', 'fa-rotate-270', 'fa-flip-horizontal', 'fa-flip-vertical'];
     var flags = ['fa-spin', 'fa-fw', 'fa-border'];
-    var grid, selected, iconClasses;
+    var grid, selected, originalIcon;
 
     var custom = (editor.config.fontAwesomeCustomIcons || '').split(/\r?\n/);
     for (var i = 0; i < custom.length; i++) {
         var pair = custom[i].split(':');
-        if (pair.length === 2 && pair[0] && pair[1]) catalog.push(pair);
+        if (pair.length === 2 && pair[0].trim() && pair[1]) catalog.push([pair[0].trim(), pair[1]]);
     }
     catalog.sort();
 
@@ -1070,7 +1070,7 @@ CKEDITOR.dialog.add('fontawesomeDialog', function(editor) {
         return {
             type: 'checkbox', id: flag, label: label,
             setup: function(widget) {
-                this.setValue((widget.data.classes || '').split(/\s+/).indexOf(flag) !== -1);
+                this.setValue(!!(widget.data.classes && widget.data.classes[flag]));
             },
             onChange: function() { updatePreview(this.getDialog()); }
         };
@@ -1103,7 +1103,6 @@ CKEDITOR.dialog.add('fontawesomeDialog', function(editor) {
                 var button = event.target.closest('button');
                 if (!button) return;
                 mark(button);
-                iconClasses = 'fa ' + catalog[Array.prototype.indexOf.call(grid.children, button)][0];
             });
             grid.addEventListener('keydown', function(event) {
                 var button = event.target.closest('button');
@@ -1157,8 +1156,8 @@ CKEDITOR.dialog.add('fontawesomeDialog', function(editor) {
                     items: [[lang.normal, ''], [lang.rotate90, rotations[1]], [lang.rotate180, rotations[2]],
                         [lang.rotate270, rotations[3]], [lang.flipHorizontal, rotations[4]], [lang.flipVertical, rotations[5]]],
                     setup: function(widget) {
-                        var classes = (widget.data.classes || '').split(/\s+/);
-                        this.setValue(rotations.filter(function(value) { return value && classes.indexOf(value) !== -1; })[0] || '');
+                        var classes = widget.data.classes || {};
+                        this.setValue(rotations.filter(function(value) { return classes[value]; })[0] || '');
                     },
                     onChange: function() { updatePreview(this.getDialog()); }
                 }]
@@ -1179,14 +1178,20 @@ CKEDITOR.dialog.add('fontawesomeDialog', function(editor) {
                     if (button) button.focus();
                 },
                 isFocusable: function() { return grid && !!grid.querySelector('button:not([hidden])'); },
+                /**
+                 * Tracks every matching glyph class so switching icons also clears multi-class custom icons.
+                 * @param {CKEDITOR.plugins.widget} widget - Icon being edited.
+                 */
                 setup: function(widget) {
-                    var classes = (widget.data.classes || '').split(/\s+/);
-                    iconClasses = classes.filter(function(value) {
-                        return value && flags.indexOf(value) === -1 && rotations.indexOf(value) === -1;
-                    }).join(' ');
+                    var classes = widget.data.classes || {};
+                    originalIcon = [];
                     var selectedIndex = -1;
                     for (var i = 0; i < catalog.length; i++) {
-                        if (catalog[i][0].split(/\s+/).every(function(token) { return classes.indexOf(token) !== -1; })) selectedIndex = i;
+                        var tokens = catalog[i][0].split(/\s+/);
+                        if (tokens.every(function(token) { return classes[token]; })) {
+                            originalIcon = originalIcon.concat(tokens);
+                            selectedIndex = i;
+                        }
                     }
                     filter('');
                     mark(selectedIndex === -1 ? null : grid.children[selectedIndex]);
@@ -1194,7 +1199,21 @@ CKEDITOR.dialog.add('fontawesomeDialog', function(editor) {
                     if (selected) grid.scrollTop = selected.offsetTop;
                 },
                 commit: function(widget) {
-                    widget.setData('classes', [iconClasses].concat(modifiers(this.getDialog())).join(' ').trim());
+                    var classes = CKEDITOR.tools.clone(widget.data.classes || {});
+                    // Replace only the chosen glyph. Keep the existing family, sizing and page classes.
+                    if (selected) {
+                        originalIcon.forEach(function(token) { delete classes[token]; });
+                        var index = Array.prototype.indexOf.call(grid.children, selected);
+                        var tokens = catalog[index][0].split(/\s+/);
+                        var hasFamily = Object.keys(classes).concat(tokens).some(function(token) {
+                            return /^fa[srldb]?$/.test(token);
+                        });
+                        if (!hasFamily) classes.fa = 1;
+                        tokens.forEach(function(token) { classes[token] = 1; });
+                    }
+                    flags.concat(rotations).forEach(function(token) { delete classes[token]; });
+                    modifiers(this.getDialog()).forEach(function(token) { classes[token] = 1; });
+                    widget.setData('classes', classes);
                 }
             }]
         }]
