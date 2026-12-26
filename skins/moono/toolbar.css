@@ -428,7 +428,6 @@ a.cke_toolbox_collapser
 .cke_focus { outline: none; }
 
 .cke_top span.cke_toolbox {
-	--wj-cke-toolbar-wrap: wrap;
 	position: relative;
 	z-index: 101;
 	display: flow-root;
@@ -444,6 +443,9 @@ a.cke_toolbox_collapser
 	height: 74px;
 	padding: 0 6px;
 	border-inline-end: 1px solid #dce1ea;
+}
+@media (max-width: 767px) {
+	:is(.cke_toolbox, .wj-cke-overflow__groups) span.cke_toolbar { padding-inline: 3px; }
 }
 :is(.cke_toolbox, .wj-cke-overflow__groups) span.cke_toolbar:last-child { border-inline-end: 0; }
 :is(.cke_toolbox, .wj-cke-overflow__groups) .cke_toolbar > .cke_voice_label {
