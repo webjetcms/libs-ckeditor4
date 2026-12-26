@@ -16,6 +16,7 @@ CKEDITOR.plugins.setLang( 'image', 'cs', {
 	resetSize: 'Původní velikost',
 	title: 'Vlastnosti obrázku',
 	titleButton: 'Vlastností obrázkového tlačítka',
+	toolbarTooltip: 'Vložit obrázek, video nebo zvuk',
 	upload: 'Odeslat',
 	urlMissing: 'Zadané URL zdroje obrázku nebylo nalezeno.',
 	vSpace: 'Vertikální mezera',

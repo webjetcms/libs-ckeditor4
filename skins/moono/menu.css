@@ -165,7 +165,7 @@ Special outer level classes used in this file:
 	outline-offset: -2px;
 }
 [data-cke-panel-class~="cke_context_menu"] .cke_menu {
-	--wj-context-toolbar-sheet: url("images/toolbar-tabler.svg?v=b26d0d9a07");
+	--wj-context-toolbar-sheet: url("images/toolbar-tabler.svg?v=1b7442305c");
 	--wj-context-table-sheet: url("images/context-table-tabler.svg");
 }
 .cke_menubutton__paste { --wj-context-offset: -0em; }

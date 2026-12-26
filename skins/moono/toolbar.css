@@ -438,7 +438,7 @@ a.cke_toolbox_collapser
 	background: #f8f9fc;
 }
 :is(.cke_toolbox, .wj-cke-overflow__groups) span.cke_toolbar {
-	--wj-toolbar-sheet: url("images/toolbar-tabler.svg?v=b26d0d9a07");
+	--wj-toolbar-sheet: url("images/toolbar-tabler.svg?v=1b7442305c");
 	position: relative;
 	box-sizing: border-box;
 	height: 74px;
@@ -507,29 +507,44 @@ a.cke_button__smiley { clear: both; }
 	margin-inline-end: 4px;
 }
 :is(.cke_toolbox, .wj-cke-overflow__groups) a.cke_button.cke_button__aibutton { color: #8243c7; }
+
+/* Keep the 48px command slots aligned with the two rows of compact buttons. */
+.cke_button__paste { --wj-command-offset: -44em; }
+.cke_button__image { --wj-command-offset: -45em; }
+.cke_button__components { --wj-command-offset: -46em; }
+.cke_button__htmlbox { --wj-command-offset: -47em; }
 :is(.cke_toolbox, .wj-cke-overflow__groups) a.cke_button:is(.cke_button__paste, .cke_button__image, .cke_button__components, .cke_button__htmlbox) {
-	width: 42px;
+	--wj-command-icon: var(--wj-toolbar-sheet) 0 var(--wj-command-offset) / 100% auto no-repeat;
+	flex-direction: column;
+	gap: 1px;
+	min-width: 48px;
 	height: 46px;
-	margin: 4px 3px;
-	border-radius: 7px;
-	color: var(--wj-command-ink);
-	background: var(--wj-command-surface);
-	border-color: var(--wj-command-border);
+	margin: 4px 0;
+	padding: 0 1px;
+	border-radius: 6px;
 }
-:is(.cke_toolbox, .wj-cke-overflow__groups) a:is(.cke_button__paste, .cke_button__image, .cke_button__components, .cke_button__htmlbox) .cke_button_icon { font-size: 30px; }
-.cke_button__paste { --wj-command-ink: #855917; --wj-command-surface: #fff8e9; --wj-command-border: #ecdfc5; }
-.cke_button__image { --wj-command-ink: #176c88; --wj-command-surface: #edf8fb; --wj-command-border: #cee6ef; }
-.cke_button__components {
-	--wj-command-ink: var(--wj-secondary, #13151b);
-	--wj-command-surface: var(--wj-nice-gray, #f3f3f6);
-	--wj-command-border: var(--wj-nice-gray-100, #dddfe6);
+:is(.cke_toolbox, .wj-cke-overflow__groups) a:is(.cke_button__paste, .cke_button__image, .cke_button__components, .cke_button__htmlbox) .cke_button_icon {
+	font-size: 24px;
+	/* Override CKEditor's inline icon without masking the blue details. */
+	background: var(--wj-command-icon) !important;
 }
-.cke_button__htmlbox { --wj-command-ink: #9b4668; --wj-command-surface: #fff1f5; --wj-command-border: #eed4df; }
+:is(.cke_toolbox, .wj-cke-overflow__groups) .cke_button_disabled:is(.cke_button__paste, .cke_button__image, .cke_button__components, .cke_button__htmlbox) .cke_button_icon {
+	mask: var(--wj-command-icon);
+	box-shadow: inset 0 0 0 1em currentColor;
+}
+/* The shortcut description is a separate .cke_button_label and must stay hidden. */
+:is(.cke_toolbox, .wj-cke-overflow__groups) span:is(.cke_button__paste_label, .cke_button__image_label, .cke_button__components_label, .cke_button__htmlbox_label) {
+	display: block;
+	margin: 0;
+	padding: 0;
+	color: inherit;
+	cursor: inherit;
+	font: 11px/13px Asap, sans-serif;
+	letter-spacing: -0.2px;
+	text-shadow: none;
+	white-space: nowrap;
+}
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) a.cke_button.cke_button_off:not(.cke_button__wjstyles):hover { background: #eaf0f8; border-color: #cdd9e9; }
-:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) a.cke_button.cke_button__components.cke_button_off:hover {
-	background: var(--wj-nice-gray-100, #dddfe6);
-	border-color: var(--wj-nice-gray-200, #b2b8c8);
-}
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) a.cke_button.cke_button_on:not(.cke_button__wjstyles) { color: #095bc6; background: #e6f0ff; border-color: #bfd5f6; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) a.cke_button.cke_button_disabled:not(.cke_button__wjstyles) { color: #9ba4b4; cursor: default; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button_disabled .cke_button_icon { opacity: 1; }
@@ -538,7 +553,7 @@ a.cke_button__smiley { clear: both; }
 /* Each offset selects a 24-unit cell in the Tabler strip. The inset fill covers native
    sprite and plugin backgrounds, including inline ones, while retaining command state colors. */
 
-:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__paste .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 0em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+.cke_floatingtools .cke_button__paste .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 0em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__cut .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -1em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__copy .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -2em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__pastetext .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -3em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
@@ -562,14 +577,14 @@ a.cke_button__smiley { clear: both; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__justifyright .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -21em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__justifyblock .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -22em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__table .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -23em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
-:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__image .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -24em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+.cke_floatingtools .cke_button__image .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -24em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__unlink .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -25em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__fontawesome .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -26em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__tooltip .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -27em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__link .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -28em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__wjforms .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -29em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
-:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__components .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -30em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
-:is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__htmlbox .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -31em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+.cke_floatingtools .cke_button__components .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -30em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
+.cke_floatingtools .cke_button__htmlbox .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -31em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__undo .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -32em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__redo .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -33em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
 :is(.cke_toolbox, .wj-cke-overflow__groups, .cke_floatingtools) .cke_button__find .cke_button_icon { mask: var(--wj-toolbar-sheet) 0 -34em / 100% auto no-repeat; box-shadow: inset 0 0 0 1em currentColor; }
@@ -589,7 +604,7 @@ span.cke_toolbar a.cke_button__webjetmediagallerybutton {
 
 /* The contextual toolbar points to the element or text selection it edits. */
 span.cke_floatingtools {
-	--wj-toolbar-sheet: url("images/toolbar-tabler.svg?v=b26d0d9a07");
+	--wj-toolbar-sheet: url("images/toolbar-tabler.svg?v=1b7442305c");
 	box-sizing: border-box;
 	width: max-content;
 	max-width: calc(100% - 4px);

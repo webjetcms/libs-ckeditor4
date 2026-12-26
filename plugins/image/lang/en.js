@@ -16,6 +16,7 @@ CKEDITOR.plugins.setLang( 'image', 'en', {
 	resetSize: 'Reset Size',
 	title: 'Image Properties',
 	titleButton: 'Image Button Properties',
+	toolbarTooltip: 'Insert an image, video or audio',
 	upload: 'Upload',
 	urlMissing: 'Image source URL is missing.',
 	vSpace: 'VSpace',
